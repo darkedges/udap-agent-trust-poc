@@ -1,11 +1,14 @@
 ---
-title: 'Building Certificate-Backed Agents: Part 3, Signed Registration and Client Authentication'
+title: >-
+  Building Certificate-Backed Agents: Part 3, Signed Registration and Client
+  Authentication
 published: true
 description: >-
-  Use certificate-backed software statements and private key JWT assertions to register and authenticate approved software agents.
+  Use certificate-backed software statements and private key JWT assertions to
+  register and authenticate approved software agents.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149041
 ---
 
 An approved certificate establishes an identity binding, but the service still needs proof that the requesting agent controls the corresponding private key. This part follows that proof through dynamic registration and token authentication.
