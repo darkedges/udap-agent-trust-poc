@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 1, Identity and Trust Boundaries'
 published: true
 description: >-
-  Separate operator approval, private key custody and resource access in a certificate-backed OAuth agent POC.
+  Separate operator approval, private key custody and resource access in a
+  certificate-backed OAuth agent POC.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149036
 ---
 
 An agent can hold a valid credential and still have no permission to read a document.
