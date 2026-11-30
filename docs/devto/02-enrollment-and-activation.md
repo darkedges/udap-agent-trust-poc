@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 2, Enrollment and Activation'
 published: true
 description: >-
-  Generate an agent key and CSR, approve its identity and scope ceiling, and make activation an explicit authority decision.
+  Generate an agent key and CSR, approve its identity and scope ceiling, and
+  make activation an explicit authority decision.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149037
 ---
 
 In Part 1, I separated the operator workspace, the authority and the protected resource. This installment follows an agent through enrollment: generating a key, submitting a CSR, obtaining approval and receiving a certificate.
