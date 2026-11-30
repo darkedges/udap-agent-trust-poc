@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 5, Operating and Testing the POC'
 published: true
 description: >-
-  Run the two portal workspaces, inspect access decisions, and test the lifecycle with strict TLS and service-level regression checks.
+  Run the two portal workspaces, inspect access decisions, and test the
+  lifecycle with strict TLS and service-level regression checks.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149043
 ---
 
 The first four parts established the trust boundaries, enrollment process, signed client authentication and live authorisation model. This final installment covers the operational proof: running the stack, demonstrating a denial and testing the boundaries that a green token response cannot prove.
