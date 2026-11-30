@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 4, Live Authorisation and Revocation'
 published: true
 description: >-
-  Intersect certificate ceilings, registered scopes and live policy, then enforce suspension and revocation on existing access tokens.
+  Intersect certificate ceilings, registered scopes and live policy, then
+  enforce suspension and revocation on existing access tokens.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149042
 ---
 
 An agent has enrolled, obtained a certificate and authenticated with a signed assertion. The next question is whether it may perform the requested operation now.
