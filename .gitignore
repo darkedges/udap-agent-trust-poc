@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+web/node_modules/
+web/dist/
+.poc-data/
+poc-transport-ca.crt
+web/test-results/
+web/playwright-report/

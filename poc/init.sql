@@ -1,0 +1,6 @@
+CREATE USER authority PASSWORD 'authority-local';
+CREATE USER agent PASSWORD 'agent-local';
+CREATE USER resource PASSWORD 'resource-local';
+CREATE SCHEMA AUTHORIZATION authority;
+CREATE SCHEMA AUTHORIZATION agent;
+CREATE SCHEMA AUTHORIZATION resource;
