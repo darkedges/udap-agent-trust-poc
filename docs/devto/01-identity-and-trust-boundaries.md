@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 1, Identity and Trust Boundaries'
 published: true
 description: >-
-  Separate operator approval, private key custody and resource access in a certificate-backed OAuth agent POC.
+  Separate operator approval, private key custody and resource access in a
+  certificate-backed OAuth agent POC.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149036
 ---
 
 Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).

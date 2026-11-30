@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 5, Operating and Testing the POC'
 published: true
 description: >-
-  Run the two portal workspaces, inspect access decisions, and test the lifecycle with strict TLS and service-level regression checks.
+  Run the two portal workspaces, inspect access decisions, and test the
+  lifecycle with strict TLS and service-level regression checks.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149043
 ---
 
 Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).

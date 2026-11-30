@@ -2,10 +2,11 @@
 title: 'Building Certificate-Backed Agents: Part 2, Enrollment and Activation'
 published: true
 description: >-
-  Generate an agent key and CSR, approve its identity and scope ceiling, and make activation an explicit authority decision.
+  Generate an agent key and CSR, approve its identity and scope ceiling, and
+  make activation an explicit authority decision.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149037
 ---
 
 Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).

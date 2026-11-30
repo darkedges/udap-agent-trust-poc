@@ -1,11 +1,14 @@
 ---
-title: 'Building Certificate-Backed Agents: Part 3, Signed Registration and Client Authentication'
+title: >-
+  Building Certificate-Backed Agents: Part 3, Signed Registration and Client
+  Authentication
 published: true
 description: >-
-  Use certificate-backed software statements and private key JWT assertions to register and authenticate approved software agents.
+  Use certificate-backed software statements and private key JWT assertions to
+  register and authenticate approved software agents.
 tags: 'security, oauth, python, architecture'
 series: Building Certificate-Backed Agents with OAuth and UDAP
-devto_id: null
+devto_id: 5149041
 ---
 
 Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
