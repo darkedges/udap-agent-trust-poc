@@ -1,5 +1,7 @@
 # Certificate-backed OAuth agents
 
+Publishing articles for dev.to and LinkedIn are in [docs](docs/README.md).
+
 For the HTTPS web POC with operator and authority workspaces, see [POC.md](POC.md). The original in-process lab remains available below.
 
 For optional PingFederate token issuance through the registered-agent adapter, see [PINGFEDERATE.md](PINGFEDERATE.md). Real PF runtime acceptance is required before treating that integration as verified.
