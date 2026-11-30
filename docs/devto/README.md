@@ -1,5 +1,7 @@
 # Building Certificate-Backed Agents with OAuth and UDAP
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 Five articles follow the POC from identity design to operational testing. Publish in numeric order, using the same `series` value in every article.
 
 1. [Identity and Trust Boundaries](01-identity-and-trust-boundaries.md)

@@ -8,6 +8,8 @@ series: Building Certificate-Backed Agents with OAuth and UDAP
 devto_id: null
 ---
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 An agent can hold a valid credential and still have no permission to read a document.
 
 That distinction is easy to state and surprisingly easy to lose in a demo. A successful signature check becomes a green tick, a token appears, and the audience is left to assume the rest of the trust model works.

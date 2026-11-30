@@ -8,6 +8,8 @@ series: Building Certificate-Backed Agents with OAuth and UDAP
 devto_id: null
 ---
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 An agent has enrolled, obtained a certificate and authenticated with a signed assertion. The next question is whether it may perform the requested operation now.
 
 This installment uses the POC’s document-read and recommendation-create operations to show the difference between identity proof, token issuance and a resource decision. The resource checks the authority on every request, so permission withdrawal is visible without waiting for token expiry.

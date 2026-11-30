@@ -8,6 +8,8 @@ series: Building Certificate-Backed Agents with OAuth and UDAP
 devto_id: null
 ---
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 An approved certificate establishes an identity binding, but the service still needs proof that the requesting agent controls the corresponding private key. This part follows that proof through dynamic registration and token authentication.
 
 The earlier installments established the service boundaries and enrollment workflow. Here we use those foundations in two distinct exchanges: a signed registration statement and a fresh client assertion. The examples describe the local provider, with a separate certificate-only path for our fixed trust community.

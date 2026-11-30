@@ -8,6 +8,8 @@ series: Building Certificate-Backed Agents with OAuth and UDAP
 devto_id: null
 ---
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 The first four parts established the trust boundaries, enrollment process, signed client authentication and live authorisation model. This final installment covers the operational proof: running the stack, demonstrating a denial and testing the boundaries that a green token response cannot prove.
 
 The implementation uses React, FastAPI, PostgreSQL and Docker Compose. The examples in this series describe the local provider. A separate optional PingFederate adapter supports the registered-client integration path, with licensed-runtime acceptance still outstanding.

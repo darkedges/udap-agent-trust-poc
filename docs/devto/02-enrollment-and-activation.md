@@ -8,6 +8,8 @@ series: Building Certificate-Backed Agents with OAuth and UDAP
 devto_id: null
 ---
 
+Source code and setup instructions: [darkedges/udap-agent-trust-poc](https://github.com/darkedges/udap-agent-trust-poc).
+
 In Part 1, I separated the operator workspace, the authority and the protected resource. This installment follows an agent through enrollment: generating a key, submitting a CSR, obtaining approval and receiving a certificate.
 
 The implementation is a local React and FastAPI POC with two operator organisations and an authority administrator. It explores a fixed trust community; it is not a claim of UDAP conformance. The key question here is what the certificate should mean before anyone asks for an OAuth token.
