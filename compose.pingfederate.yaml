@@ -1,0 +1,26 @@
+services:
+  pingfederate:
+    profiles: [pingfederate]
+    image: pingidentity/pingfederate:13.1.5-alpine-flex@sha256:8009a96867b51c4b2d7f97d160324b1958e22459b0a9e8697c924f7b69943e44
+    environment:
+      PING_IDENTITY_ACCEPT_EULA: 'YES'
+      PING_IDENTITY_DEVOPS_USER: ${PING_IDENTITY_DEVOPS_USER:?Configure licensed DevOps user}
+      PING_IDENTITY_DEVOPS_KEY: ${PING_IDENTITY_DEVOPS_KEY:?Configure licensed DevOps key}
+      SERVER_PROFILE_URL: https://github.com/pingidentity/pingidentity-server-profiles.git
+      SERVER_PROFILE_PATH: getting-started/pingfederate
+    ports: ['127.0.0.1:${PF_ADMIN_PORT:-10099}:9999']
+    volumes: [pf_data:/opt/out]
+  authority:
+    environment:
+      AUTHORIZATION_PROVIDER: pingfederate
+      PF_ADMIN_PASSWORD_FILE: /pf-secrets/admin-password
+      PF_INTROSPECTION_SECRET_FILE: /pf-secrets/introspection-secret
+      PF_CA_FILE: /pf-trust/ca.pem
+    volumes:
+      - ./.poc-data/pf-secrets:/pf-secrets:ro
+      - ./.poc-data/pf-trust:/pf-trust:ro
+  agent:
+    environment:
+      AUTHORIZATION_PROVIDER: pingfederate
+volumes:
+  pf_data:

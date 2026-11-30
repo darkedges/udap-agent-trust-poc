@@ -1,0 +1,82 @@
+services:
+  bootstrap:
+    build: {context: ., dockerfile: poc/Dockerfile}
+    command: [python, -m, poc.bootstrap]
+    volumes: [transport:/transport, issuer:/issuer, trust:/trust]
+  db:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: local-bootstrap, POSTGRES_DB: poc}
+    volumes: [database:/var/lib/postgresql/data, ./poc/init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d poc]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  authority:
+    build: {context: ., dockerfile: poc/Dockerfile}
+    environment:
+      ROLE: authority
+      AUTHORIZATION_PROVIDER: ${AUTHORIZATION_PROVIDER:-local}
+      DATABASE_URL: postgresql://authority:authority-local@db/poc
+      SERVICE_SECRET: local-only-service-secret
+      PUBLIC_URL: ${PUBLIC_URL:-https://localhost:8443}
+    volumes:
+      - {type: volume, source: transport, target: /transport/authority, read_only: true, volume: {subpath: authority}}
+      - trust:/trust:ro
+      - issuer:/issuer:ro
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      db: {condition: service_healthy}
+    healthcheck: &health
+      test: [CMD, python, -c, "import urllib.request,ssl; urllib.request.urlopen('https://localhost:8000/health',context=ssl.create_default_context(cafile='/trust/ca.pem'))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  agent:
+    build: {context: ., dockerfile: poc/Dockerfile}
+    environment:
+      ROLE: agent
+      AUTHORIZATION_PROVIDER: ${AUTHORIZATION_PROVIDER:-local}
+      DATABASE_URL: postgresql://agent:agent-local@db/poc
+      SERVICE_SECRET: local-only-service-secret
+      PUBLIC_URL: ${PUBLIC_URL:-https://localhost:8443}
+    volumes:
+      - {type: volume, source: transport, target: /transport/agent, read_only: true, volume: {subpath: agent}}
+      - trust:/trust:ro
+      - agent_keys:/keys
+    depends_on:
+      authority: {condition: service_healthy}
+    healthcheck: *health
+  resource:
+    build: {context: ., dockerfile: poc/Dockerfile}
+    environment:
+      ROLE: resource
+      DATABASE_URL: postgresql://resource:resource-local@db/poc
+      SERVICE_SECRET: local-only-service-secret
+      PUBLIC_URL: ${PUBLIC_URL:-https://localhost:8443}
+    volumes:
+      - {type: volume, source: transport, target: /transport/resource, read_only: true, volume: {subpath: resource}}
+      - trust:/trust:ro
+    depends_on:
+      authority: {condition: service_healthy}
+    healthcheck: *health
+  gateway:
+    build: {context: ., dockerfile: web/Dockerfile}
+    ports: [127.0.0.1:8443:443]
+    volumes:
+      - {type: volume, source: transport, target: /transport/gateway, read_only: true, volume: {subpath: gateway}}
+      - trust:/trust:ro
+    depends_on:
+      agent: {condition: service_healthy}
+      resource: {condition: service_healthy}
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DUPA_SUBNET:-10.253.240.0/24}
+volumes:
+  transport:
+  issuer:
+  database:
+  agent_keys:
+  trust:
